@@ -9,7 +9,10 @@ def main():
 
     while True:
 
-        command = input("Project0405 > ")
+        command = input("Project0405 > ").strip()
+
+        if not command:
+            continue
 
         if command.lower() in ["exit", "quit"]:
             break

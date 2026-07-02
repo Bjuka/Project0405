@@ -1,6 +1,8 @@
 OLLAMA_HOST = "http://127.0.0.1:11434"
 
-OLLAMA_MODEL = "qwen2.5-coder:7b"
+BRAIN_MODEL = "qwen2.5-coder:7b"
+VISION_MODEL = "qwen2.5vl:7b"
+
 
 APP_REGISTRY: dict[str,str] = {
     "notepad": "notepad.exe",

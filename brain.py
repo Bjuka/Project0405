@@ -1,6 +1,6 @@
 from pathlib import Path
 import ollama
-from config import OLLAMA_HOST, OLLAMA_MODEL
+from config import OLLAMA_HOST, BRAIN_MODEL
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "system_prompt.txt"
 
@@ -16,7 +16,7 @@ class Brain:
     def process(self, command: str) -> str:
 
         response = self.client.chat(
-            model=OLLAMA_MODEL,
+            model=BRAIN_MODEL,
             messages=[
                 {
                     "role": "system",

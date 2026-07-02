@@ -1,4 +1,6 @@
 from desktop import Desktop
+from browser import Browser
+from vision import Vision
 import json
 
 
@@ -6,6 +8,8 @@ class Dispatcher:
 
     def __init__(self):
         self.desktop = Desktop()
+        self.browser = Browser(self.desktop)
+        self.vision = Vision()
 
     def dispatch(self, response: str) -> None:
 
@@ -23,7 +27,7 @@ class Dispatcher:
             
             response = response.strip()
 
-            print(response)
+            print(response)        #prints the raw module response
             
             data = json.loads(response)
         except json.JSONDecodeError:
@@ -86,12 +90,79 @@ class Dispatcher:
             
         
         elif module == "browser":
-            print("Browser action:")
-            print(data)
+        
+            action = data.get("action")
+        
+            if action == "open_url":
+        
+                url = data.get("url")
+        
+                if not isinstance(url, str):
+                    print("Invalid URL")
+                    return
+        
+                self.browser.open_url(url)
+        
+            elif action == "search":
+        
+                query = data.get("query")
+        
+                if not isinstance(query, str):
+                    print("Invalid query")
+                    return
+        
+                self.browser.search(query)
+
+            elif action == "new_tab":
+                self.browser.new_tab()
+
+            elif action == "close_tab":
+                self.browser.close_tab()
+
+            elif action == "refresh":
+                self.browser.refresh()
+
+            elif action == "back":
+                self.browser.back()
+
+            elif action == "forward":
+                self.browser.forward()
+
+            else:
+                print("Unknown browser action")
 
         elif module == "vision":
-            print("Vision action:")
-            print(data)
+        
+            action = data.get("action")
+        
+            if action == "take_screenshot":
+        
+                self.vision.take_screenshot()
+        
+            elif action == "analyze_screen":
+        
+                prompt = data.get("prompt")
+        
+                if not isinstance(prompt, str):
+                    print("Invalid prompt")
+                    return
+        
+                result = self.vision.analyze_screen(prompt)
+        
+                print(result)
+
+            elif action == "locate":
+            
+                target = data.get("target")
+            
+                if not isinstance(target, str):
+                    print("Invalid target")
+                    return
+            
+                print(self.vision.locate(target))
+        
+            else:
+                print("Unknown vision action")
 
         elif module == "memory":
             print("Memory action:")

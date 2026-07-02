@@ -6,6 +6,12 @@ import win32gui
 import win32con
 import time
 
+GLOBAL_SHORTCUTS = {
+    frozenset(("win", "r")),
+    frozenset(("win", "e")),
+    frozenset(("win", "d")),
+    frozenset(("alt", "tab")),
+}
 
 class Desktop:
 
@@ -29,7 +35,6 @@ class Desktop:
                 self.current_window = windows[0].title
                 self.current_application = application.lower()
 
-                print(self.current_window)
 
             print(f"Opening {application}...")
 
@@ -75,13 +80,15 @@ class Desktop:
             pyautogui.write(text, interval=0.02)
 
     def press_keys(self, keys: list[str]) -> None:
-
-        if self.focus_window():
-
-            if len(keys) == 1:
-                pyautogui.press(keys[0])
-            else:
-                pyautogui.hotkey(*keys)
+    
+        if frozenset(keys) not in GLOBAL_SHORTCUTS:
+            if not self.focus_window():
+                return
+    
+        if len(keys) == 1:
+            pyautogui.press(keys[0])
+        else:
+            pyautogui.hotkey(*keys)
 
     def close_application(self, application: str) -> None:
     
