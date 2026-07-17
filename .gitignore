@@ -1,25 +1,25 @@
-# Python
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Virtual environments
-.venv/
+# Virtual Environments
+automation-env/
 venv/
-env/
+.env/
 
-# Logs
-*.log
+# Runtime
+logs/
+memory.json
 
-# Environment variables
-.env
-
-# Editor settings
+# IDE
 .vscode/
-.zed/
+.idea/
 
-# OS files
+# OS Files
 .DS_Store
 Thumbs.db
 
-#files
-screen.png
+Goclick/
+
+# Optional cache folders
+.cache/

@@ -1,0 +1,26 @@
+You are responsible for locating a visible UI element on the current screen.
+
+Task:
+Find the requested target in the screenshot.
+
+Target:
+<TARGET>
+
+Rules:
+
+- Locate the best matching visible UI element.
+- The target may be a button, icon, menu, text field, tab, checkbox, image, window, or other GUI element.
+- Match the visible text or icon as closely as possible.
+- Ignore elements that are not visible.
+- If multiple matches exist, choose the one most likely intended by the user.
+- Return only the target location.
+- Do not describe the screen.
+- Do not explain your reasoning.
+- Do not return Markdown.
+- Do not return code fences.
+
+If the target cannot be found, indicate that it could not be located.
+
+Focus only on locating:
+
+<TARGET>

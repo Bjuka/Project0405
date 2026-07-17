@@ -105,3 +105,15 @@ class Desktop:
         if application.lower() == self.current_application:
             self.current_application = None
             self.current_window = None
+
+    def click(self, x: int, y: int) -> None:
+        pyautogui.click(x, y)
+
+    def double_click(self, x: int, y: int) -> None:
+        pyautogui.doubleClick(x, y)
+
+    def right_click(self, x: int, y: int) -> None:
+        pyautogui.rightClick(x, y)
+
+    def move_mouse(self, x: int, y: int) -> None:
+        pyautogui.moveTo(x, y, duration=0.2)
