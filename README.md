@@ -1,16 +1,18 @@
+````markdown
 # Project0405
 
-DEDICATED TO MA MADAM 🌻🌻
-A local AI assistant capable of desktop automation, browser automation, computer vision, and code generation while running primarily on local models.
+**Dedicated to Ma Madam 🌻🌻**
+
+A local AI assistant capable of desktop automation, browser automation, computer vision, local memory, and code generation while running primarily on local models.
 
 ---
 
 ## Features
 
 - 🤖 Local AI Assistant (Ollama)
-- 🖥 Desktop Automation
+- 🖥️ Desktop Automation
 - 🌐 Browser Automation
-- 👁 Computer Vision (GoClick)
+- 👁️ Computer Vision (GoClick)
 - 🧠 Local Memory
 - 💻 Code Generation
 - 🔒 Offline Support
@@ -32,18 +34,21 @@ A local AI assistant capable of desktop automation, browser automation, computer
 ## Requirements
 
 - Python 3.10 or newer (3.13 recommended)
-- Ollama installed and added to PATH
+- Ollama installed and added to your PATH
 - CUDA 12.8 (optional, for NVIDIA GPU acceleration)
 
 ---
 
-Right now, the GoClick model is on kaggle.con due to issues with login in huggingface. I will migrate it to huggingface when i can. Until then follow these instructions to download it:
+## GoClick Model
 
-Link : [Goclick-Base](https://www.kaggle.com/datasets/teddbans/goclick-base)
+The GoClick model is currently hosted on **Kaggle** because I'm having issues logging into Hugging Face. Once the issue is resolved, I'll migrate the model to Hugging Face.
 
-## Downloading GoClick Model
+Until then, download it from:
 
-The GoClick model is not included in this repository because it exceeds GitHub's file size limit.
+**GoClick-Base:**  
+https://www.kaggle.com/datasets/teddbans/goclick-base
+
+The model is not included in this repository because it exceeds GitHub's file size limit.
 
 ### 1. Install the Kaggle API
 
@@ -77,12 +82,12 @@ C:\Users\<YOUR_USERNAME>\.kaggle\
 ### 4. Download the GoClick Model
 
 ```bash
-kaggle datasets download -d /teddbans/goclick-base
+kaggle datasets download -d teddbans/goclick-base
 ```
 
 ### 5. Extract the ZIP
 
-Extract the downloaded ZIP so your project structure becomes:
+Extract the downloaded ZIP so your project structure looks like this:
 
 ```text
 Project0405/
@@ -103,7 +108,8 @@ python main.py
 ```
 
 ---
-## Installation
+
+# Installation
 
 Clone the repository:
 
@@ -118,7 +124,7 @@ Create a virtual environment:
 python -m venv automation-env
 ```
 
-Activate it:
+Activate it.
 
 ### Windows
 
@@ -132,7 +138,7 @@ automation-env\Scripts\activate
 source automation-env/bin/activate
 ```
 
-Run the installer:
+Install the dependencies:
 
 ```bash
 python install.py
@@ -146,7 +152,7 @@ pip install -r requirements.txt
 
 ---
 
-## Ollama Models
+# Ollama Models
 
 Project0405 currently uses:
 
@@ -155,7 +161,7 @@ qwen2.5-coder:7b
 qwen2.5vl:7b
 ```
 
-If they aren't already installed:
+If they are not already installed:
 
 ```bash
 ollama pull qwen2.5-coder:7b
@@ -164,11 +170,11 @@ ollama pull qwen2.5vl:7b
 
 ---
 
-## GoClick
+# GoClick
 
 GoClick is required for computer vision.
 
-Download the GoClick model and place it in:
+After downloading, place the model here:
 
 ```text
 Project0405/
@@ -176,7 +182,7 @@ Project0405/
     └── GoClick-Base/
 ```
 
-After downloading, the folder should contain files such as:
+The folder should contain files similar to:
 
 ```text
 config.json
@@ -188,11 +194,11 @@ vocab.json
 ...
 ```
 
-> **Note:** The GoClick model is intentionally not included in this repository because it exceeds GitHub's file size limits.
+> **Note:** The GoClick model is intentionally excluded from this repository because it exceeds GitHub's file size limit.
 
 ---
 
-## Running
+# Running
 
 ```bash
 python main.py
@@ -200,7 +206,7 @@ python main.py
 
 ---
 
-## Current Modules
+# Current Modules
 
 - Brain
 - Dispatcher
@@ -211,7 +217,7 @@ python main.py
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
 Project0405/
@@ -236,6 +242,70 @@ Project0405/
 
 ---
 
-## License
+# License
 
 This project is licensed under the MIT License.
+
+---
+
+# Tribute
+
+```text
+                                                                                                                                       
+                                                                                                                                       
+                                                                                                                                       
+                                                                  .                                                                    
+                                                              =@@%#*%*=+-=:.-#@#%#***+#@@%*-%%@%                                       
+                                                            .@@#%#*@+%-++..=:.+#####%##**@%#*##@#=                                     
+                                                           -@@*%#%%+@@@%-..-.*@@@%%##***+=#%****#*=                                    
+                                                          -@#*%###@@@:  *@@@@%#%@@@@@@@#+=-*%*+*%%*-                                   
+                                                         *%+#@##%@@+. +@@@#*######%%##%@%=-=%@=-+*=-:-                                 
+                                                        #%*%@#*#@@:: #@%*==-----=+**++=+@%-:+%**=##:-:                                 
+                                                        %**%@*#%@#---@@#+===--=-=-=++++++@- .**+=-=# .-                                
+                                                      .#**#%#+%%@++ =#@+++=-=-=========-:@%: .+-=:.#+ .-                               
+                                                      *%****##%@@+% :.%++===--=-:---=++==+@.=:=+*.. +*.:-                              
+                                                     .#++**+#%%@@=....@#++===------=--=+:.@%. -.+- .:+*::                              
+                                                     #*+*++**%#@@= +: %=--::::.:---:-----..@- . -.:.* -##:                             
+                                                     %*+*+*+*@%@@-.+.**-........ ..:-:..:..@+ :=.==-.+.=#%-                            
+                                                    %*++*++=%@%@@..@@@@@@@@#*:-:.::..:*@@@@@= :*::.+.:- =%*                            
+                                                   %**++***#@%%@@ :-.   .:*#@%+=---..:-:..:**  --+:.*-.- -@@.                          
+                                                  =#+*+***####@@*.-#@@@@=: =--====: .==%@@@@@-.=-+=- *--=  #%                          
+                                                  *#*#*++*%**%@@*=#@%  @@-*@@@%%%+. =*@@  **@#  +=::= --=*= -#                         
+                                                 *@%##*+#%#+#@@%#*@@@@. @@#+=%%@@#= +*=@@@%-+@+.-@=*:=.-+ #@=                          
+                                                =%%#***#%*+*@@%#%==+###+:..-*#%@%+:..*-.:----%+: ==-+ -..=..@@-                        
+                                                #@%*##@%##%@@@##*=-.....:==+*#*#+=...:=------=%+. -:--....=+.=+=                       
+                                               :%@#*%@%%#%@@@#***+=-:..:---##+=**+:....-=-=-::=*== :*=:=+.  *@%#..                     
+                                               .*%#%%###@@@@=***#=+-=-:--:+*%@@@***.....++==++-=-:-. :*+--*:   .+.                     
+                                               =@##@*#%@@%*=*%***+=--=---::-@-:---=......+*=-:-:-*#-=..:+.=- @--=.                     
+                                                ##@##%@%*=#@%@#++=----:...+*#*=@@#=...... .==::-=:-.#===-..:. .@@#                     
+                                                #@**#%#+%%@. +*++*+=--:.-+**+***: .#*......:..:--:.=@@=#%*. :   :                      
+                                                =@@@@@%@%#@@@@@==+**=-=+%%::::.:.  .......-#= .:.. @@%+-%#@@@@@@.                      
+                                                  @@@@@#%##@%@@=-==*=--:=@@@%%%*###:#**#-+=##.... @@@@@@@*%@@ .                        
+                                                    :@@##@*%@@@@---===-:::-*@@*-   . .......... .@@%.:+==.= +                          
+                                                  .=.%@#@@#%@%@@@+:-=++===-==-=*#*==.:.......  -@@%*.:@%+#+@@                          
+                                                  -#@@@%#%@#%@%%@@@=:-=+====*++::.=+*+:....   @@@##@=*-#-: %@                          
+                                              .. .+#@@%@@%%@#@%@%@@@@#==***=-....... ....   @@@+==#@*:#@*.. :#                         
+                                         ..:@@@@@@@@%##@*-#@@@%@@@*#@@%#@@@#+=---:.  .... #@@@@@@@%@-#@@@.+.*+=*:                 .    
+                                       --+@@@@%#%@%@%%%##@@@@@@@@@@+##==::-#%%#+-.--....=+#@@%*#%@@#@+.:+.  . ....                     
+                                     .-#@@@@@@@@@%##%%%%@@#@@@@@%@@%*%#+-:....-**+++*+-:..*%%@@#+%%@@@@@#.=  -+#=...        :.         
+                                   .+%%#=:.:-=+*%@@@@@@%%@@%**-@=*%@@**#*++==:..:::..... :@==%##@@++@%%@%+%@@=  .+@%=:=:   -=          
+                                  =@@%**@@%*%@+=-%@@@%##@%# @+#%=.+%@@##-.. .:-+**-......#@:-@*-#@#@%%+*=-@@@@@@#*:*@%##%%+            
+                               :*@@@=-+%%##@ *@@@@@%@@%#%@-%  % @:..+###*+....=##=..... #@+.#@*:*@@*@@@@# :@@@%*#@@@:@@@@#-@@*         
+                             .+%#%#*@@%+-=@@@@*%%%%*@@@@%%*@:@+:=@ ...-=*#- ..+#+:.....:#@:-@-+.*#@@+####%#  -+::#@%=##%==%@@=%+.      
+                            :+%#++*###@@@::+@:-==+:=%@@%%@+#*=-**@@=.....-=:..++=..:...#@+.@@%=-%#+@#*%%@#*%*#%==@@=#%%%-#@==%@*++.    
+                          ::%@@@%+=+=++*@=@@= =::-.:@@@%@@@@#@.=#%*@# .......:---:..  *@*=#@+@:=%#-***%#%@%@+%@:+@#=%#%**@**@%= =#*    
+                         -%%%#+#@@#-+*=:@@=.***++*.-@*-*@@@@=--===@*@@# ..:-::::... :#@*:-@:#@-:%#=#%%%#%#***%@:=@+#%%%%*+@#:%=.+-#.   
+                        :+#@@#+++*%++***+@.@%##-+::@@=.:%@@@@@-%:*@* #@@# .::.....=#@@:--%-=@@..@%#%%@@@%++=*#%:=%*####+#@+-@% .%@@    
+                      :=##=%@#+=+*+%=+*=.*@@%@%@* +@  .+@#@@@@%@=*%:*:#@@@......=#@%@=:-==:%@@.-%%%%%%%@@=*%#%@-:#####*##==%%#+#@@=    
+                     -+%@*:=+**+%@#*=++*-*@@@%@@ :@ -*-@@@%+#@++### #@@@@@@ .:+%%@@*:+=++.*@@%.=@@%%%%%@#:+%%%@+:%@##*##**####%%#:.    
+                    :#%*@@*=-+#*+=*%@%=+*%@@@#@* +@ -+.@#%-#=@:#@-*=*@@@#@@++#%%%@@.-=--.=@@@=:*@@%%%%@@#-+*#@@+=@@%#%#**##**##***@-   
+                   :+###@@%%#***++===%#.+@@@*@@* @@ @.+@ - +=+..@-+@%##@@@@@@%**:.. .+-:=@@@%-=#@%%%%%%%+-=##%@*=@@%#%#%%#####*=#**:   
+                 -#@@***+=++****##%#+=%%#*@@#@@%.+= @ @% .*@ + .*#+=@@=-%%@@@@@@#**@+:-+@@@@=-*%@%%%%%@%+-=%#**#*@%#%%%@@@@%%*+=+##:   
+                *%@@@@@#%*+*#==*+=+*=--+@@#+*@@*-@* @+%*= @@.. %#=*=-**@+@%%@@%@%%-==-*@@@@+-+%@%%%%%%@#-=*%%#***%%@@%#*+-==*#%@#*#:   
+               ...                      .-.+%*:   -       *                ..+=++*=  -::=-. .:--=-----:.  ::-:::::--::------------::   
+                                                                                                                                       
+                                                                                                                                       
+                                                                                                                                       
+
+```
+````
