@@ -114,7 +114,7 @@ python main.py
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Project0405.git
+git clone https://github.com/Bjuka/Project0405.git
 cd Project0405
 ```
 
